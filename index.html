@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>참참참 — 웹캠 대결</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <h1>참참참</h1>
+      <div class="mode-toggle" id="modeToggle">
+        <button class="mode-btn active" data-mode="attack">공격</button>
+        <button class="mode-btn" data-mode="defense">수비</button>
+      </div>
+      <div class="score">
+        <span class="win">승 <b id="scoreWin">0</b></span>
+        <span class="lose">패 <b id="scoreLose">0</b></span>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- 상대(컴퓨터) 캐릭터 — 전체 배경 -->
+      <img id="oppImg" class="opp-img" alt="상대" />
+      <div class="opp-label" id="oppLabel">상대 (얼굴)</div>
+
+      <!-- 중앙 카운트다운 / 결과 -->
+      <div class="overlay" id="overlay" hidden>
+        <div class="countdown" id="countdownGroup">
+          <div class="cham-row" id="chamRow"><span>참</span><span>참</span><span>참</span></div>
+          <div class="count-num" id="countNum"></div>
+        </div>
+        <div class="result-text" id="resultText" hidden></div>
+      </div>
+
+      <!-- 플레이어 웹캠 PIP — 우하단 -->
+      <div class="pip">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+        <div class="dir-badge" id="dirBadge">–</div>
+        <div class="pip-label" id="playerLabel">나 (손)</div>
+      </div>
+
+      <!-- 시작 버튼 / 안내 -->
+      <div class="stage-controls">
+        <button id="startBtn" class="primary" disabled>모델 로딩중…</button>
+      </div>
+      <p class="hint" id="hint">웹캠을 켜고 모델을 불러오는 중입니다…</p>
+    </main>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
